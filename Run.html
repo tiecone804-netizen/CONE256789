@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เว็บดาวน์โหลดไฟล์</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: #f4f4f4;
+    }
+
+    /* ปุ่มเข้าสู่โหมดแก้ไข */
+    .edit-btn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      padding: 8px 15px;
+      font-size: 16px;
+      border: none;
+      background: #333;
+      color: white;
+      border-radius: 15px;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    /* พื้นที่รายการ */
+    .content {
+      margin: 80px auto;
+      max-width: 1200px;
+      padding: 20px;
+    }
+
+    /* แสดงรายการแบบ responsive grid */
+    #itemList {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    /* การ์ดแต่ละเรื่อง */
+    .item {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+    }
+
+    .item h3 {
+      margin: 15px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .download-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #007BFF;
+      color: white;
+      border-radius: 15px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .download-btn:hover {
+      background: #0056b3;
+    }
+
+    /* ฟอร์มแก้ไข (ซ่อนตอนแรก) */
+    .admin-panel {
+      display: none;
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .admin-panel input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 15px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .admin-panel button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      color: white;
+      font-size: 1rem;
+    }
+    .add-btn { background: #28a745; }
+    .delete-btn { background: #dc3545; margin-top: 10px; }
+
+    /* ปรับตามขนาดจอ */
+    @media (min-width: 600px) {
+      #itemList {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      #itemList {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ปุ่มเข้าสู่โหมดแก้ไข -->
+  <button class="edit-btn" onclick="enterEditMode()">⚙</button>
+
+  <div class="content">
+
+    <!-- ฟอร์มเพิ่ม (โผล่เมื่อเข้ารหัสถูก) -->
+    <div class="admin-panel" id="adminPanel">
+      <h3>เพิ่มรายการใหม่</h3>
+      <input type="text" id="imageUrl" placeholder="ลิงก์ภาพ (เช่น Cone.png หรือ https://...)">
+      <input type="text" id="title" placeholder="ชื่อหัวเรื่อง">
+      <input type="text" id="downloadUrl" placeholder="ลิงก์ดาวน์โหลด">
+      <button class="add-btn" onclick="addItem()">เพิ่ม</button>
+    </div>
+
+    <!-- รายการแสดงผล -->
+    <div id="itemList"></div>
+
+  </div>
+
+  <script>
+    let editMode = false;
+    let items = JSON.parse(localStorage.getItem("items")) || [];
+
+    function saveData() {
+      localStorage.setItem("items", JSON.stringify(items));
+    }
+
+    function enterEditMode() {
+      let pass = prompt("กรอกรหัสผ่านเพื่อเข้าสู่โหมดแก้ไข:");
+      if (pass === "23032551") {
+        editMode = true;
+        document.getElementById("adminPanel").style.display = "block";
+        alert("เข้าสู่โหมดแก้ไขแล้ว ✅");
+        renderItems();
+      } else {
+        alert("รหัสผ่านไม่ถูกต้อง ❌");
+      }
+    }
+
+    function addItem() {
+      let img = document.getElementById("imageUrl").value;
+      let title = document.getElementById("title").value;
+      let link = document.getElementById("downloadUrl").value;
+
+      if (img && title && link) {
+        items.push({ img: img, title: title, link: link });
+        saveData();
+        renderItems();
+        document.getElementById("imageUrl").value = "";
+        document.getElementById("title").value = "";
+        document.getElementById("downloadUrl").value = "";
+      } else {
+        alert("กรอกข้อมูลให้ครบถ้วน!");
+      }
+    }
+
+    function deleteItem(index) {
+      items.splice(index, 1);
+      saveData();
+      renderItems();
+    }
+
+    function renderItems() {
+      let list = document.getElementById("itemList");
+      list.innerHTML = "";
+
+      items.forEach((item, index) => {
+        let div = document.createElement("div");
+        div.className = "item";
+
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.title}">
+          <h3>${item.title}</h3>
+          <a href="${item.link}" class="download-btn" download>⬇ ดาวน์โหลด</a>
+          ${editMode ? `<br><button class="delete-btn" onclick="deleteItem(${index})">ลบ</button>` : ""}
+        `;
+
+        list.appendChild(div);
+      });
+    }
+
+    renderItems();
+  </script>
+
+</body>
+</html>

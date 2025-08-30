@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แก๊ง กบอ๊บอ๊บเกมมิ่ง</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background:#171821;
+    }
+
+    /* ส่วนหัว */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      border-radius: 15px;
+      margin: 10px;
+    }
+
+    .menu-btn {
+      font-size: 24px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      border-radius: 15px;
+      padding: 5px 10px;
+    }
+
+    /* เมนูด้านข้าง */
+    .sidebar {
+      position: fixed;
+      top: 10px;
+      left: -260px; /* ซ่อนเมนู */
+      width: 250px;
+      height: calc(100% - 20px);
+      background: #171821;
+      color: white;
+      transition: 0.3s;
+      padding-top: 60px;
+      border-radius: 15px;
+      margin-left: 10px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 15px;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      border-radius: 15px;
+      margin: 5px;
+    }
+
+    .sidebar a:hover {
+      background: #3f51b5;
+    }
+
+    /* ปุ่มปิด */
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* เนื้อหาหลัก */
+    .content {
+      padding: 20px;
+      margin: 10px;
+      background: #fff;
+      border-radius: 15px;
+    }
+
+    /* แสดงเมนูเมื่อกดเปิด */
+    .sidebar.active {
+      left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ส่วนหัว -->
+  <div class="header">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <h2>แก๊ง กบอ๊บอ๊บเกมมิ่ง</h2>
+  </div>
+
+  <!-- เมนูด้านข้าง -->
+  <div id="sidebar" class="sidebar">
+    <span class="close-btn" onclick="toggleMenu()">×</span>
+    <a href="index.html">หน้าแรก</a>
+    <a href="Run.html">ตัวรัน</a>
+    <a href="script.html">สคริป</a>
+    <a href="https://heylink.me/thanawatrithasi/"target="_blank">ตัวเกมลื่น</a>
+  </div>
+
+  <!-- เนื้อหาหลัก -->
+  <div class="content">
+    <h1>กบอ๊บอ๊บเกมมิ่ง</h1>
+    <p>
+      อย่าลืมกดติดตามเพื่อเป็นกำลังใจให้ผมทำคริปออกมาเรื่อยๆ
+    </p>
+  </div>
+  <div class="image-container">
+  <img src="Cone.png" alt="ภาพ Cone">
+</div>
+
+<style>
+  .image-container {
+    max-width: 1000px;    /* กำหนดขนาดสูงสุด */
+    margin: auto;        /* จัดกลาง */
+    border-radius: 15px;
+    overflow: hidden;    /* ซ่อนส่วนเกิน */
+  }
+
+  .image-container img {
+    width: 100%;         /* กว้างเต็มกล่อง */
+    height: auto;        /* ปรับสูงอัตโนมัติ */
+    display: block;
+    border-radius: 15px;
+  }
+</style>
+  <!-- JavaScript -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>
